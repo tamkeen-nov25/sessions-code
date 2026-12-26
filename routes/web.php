@@ -98,6 +98,7 @@ Route::get('send-whatsapp', function () {
 
 
 Route::post('/fcm/register-token', [FcmController::class, 'storeToken'])->middleware('auth');
+
 Route::get('send', [FcmController::class, 'send']);
 
 
@@ -107,6 +108,8 @@ Route::get('logout', [UserWebController::class, 'logout'])->name('logout');
 
 Route::post('send-message', function (Request $request) {
     $message = $request->message;
+
+    // MessageSent::dispatch($message);
 
     event(new MessageSent($message));
 });

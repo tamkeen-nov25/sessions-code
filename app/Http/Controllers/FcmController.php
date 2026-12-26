@@ -53,12 +53,14 @@ class FcmController extends Controller
         return response()->json("test");
     }
 
-    public function sendToToken($token, $title, $body, $data = [])
+    public function sendToToken(Request $request)
     {
 
-        $message = CloudMessage::new()->toToken($token)
-            ->withNotification(Notification::create($title, $body))
-            ->withData($data);
+        $message = CloudMessage::new()->toToken($request->token)
+            ->withNotification(Notification::create("dsafadf", "asdfaf"))
+            ->withData([
+                'post_id' => 5
+            ]);
 
 
         return $this->messaging->send($message);

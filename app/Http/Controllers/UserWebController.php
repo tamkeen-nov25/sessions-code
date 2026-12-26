@@ -13,8 +13,10 @@ class UserWebController extends Controller
         return view('register');
     }
 
+
     public function register(Request $request)
     {
+        // return 3;
         $user =  User::query()->create([
             'name' => $request->name,
             'email' => $request->email,

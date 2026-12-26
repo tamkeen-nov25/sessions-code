@@ -26,6 +26,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -276,7 +277,7 @@ Route::get('send', function () {
     $instanceId = 'instance160821';
     $token = 'de1scxp1knylce6f';
 
-    
+
     $otp = rand(111111, 999999);
     $response =
         Http::post("https://api.ultramsg.com/{$instanceId}/messages/chat", [
@@ -299,8 +300,8 @@ Route::get('notificaiton', function () {
 
     // $user->profile;
 
-     $user->unreadNotifications->markAsRead();
-     return $user->notifications;
+    $user->unreadNotifications->markAsRead();
+    return $user->notifications;
 });
 
 Route::get('send', [FcmController::class, 'send']);
@@ -403,4 +404,45 @@ Route::post('users', function () {
 
 
     return UserResource::make($user);
+});
+
+
+
+
+
+
+// $test = [
+//     [
+//         "key" => "value"
+
+//     ]
+// ];
+
+Route::get('users', function () {
+    DB::table('users')->insert([
+        [
+            'name' => "test",
+            'email' => "test@test.com",
+            "password" => 1235
+        ]
+    ]);
+
+    return DB::table('users')->get();
+});
+
+
+
+
+
+
+Route::get('products', function () {
+    DB::table('products')->insert([
+        [
+            'name' => "sdfa",
+            "price" => 50,
+            "user_id" => 1,
+        ]
+    ]);
+
+    return DB::table('products')->get();
 });
